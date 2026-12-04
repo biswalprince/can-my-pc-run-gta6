@@ -7,6 +7,7 @@ type HardwareSuggestion = {
   name: string;
   slug: string;
   projectionAvailable: boolean;
+  availabilityLabel?: string;
 };
 
 type HardwareAutocompleteProps = {
@@ -161,7 +162,7 @@ export function HardwareAutocomplete({
             >
               <span>{option.name}</span>
               <small className={option.projectionAvailable ? "support-ready" : "support-missing"}>
-                {option.projectionAvailable ? "Projection data" : "No score yet"}
+                {option.availabilityLabel ?? (option.projectionAvailable ? "Projection data" : "No score yet")}
               </small>
             </li>
           ))}
@@ -180,7 +181,7 @@ export function HardwareAutocomplete({
       {selectedAvailability !== null && (
         <p className={"hardware-selection-status " + (selectedAvailability ? "support-ready" : "support-missing")} id={listId + "-status"}>
           {selectedAvailability
-            ? "Ranking data found. This setup can receive a projected range."
+            ? "Benchmark data found. This setup can receive a projected range."
             : "No ranking match yet. The estimator will withhold an FPS range for this model."}
         </p>
       )}

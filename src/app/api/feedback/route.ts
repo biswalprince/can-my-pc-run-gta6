@@ -7,6 +7,16 @@ type FeedbackPayload = {
   website?: unknown;
 };
 
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#39;",
+  })[character] ?? character);
+}
+
 function isEmail(value: string) {
   return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
@@ -32,6 +42,11 @@ export async function POST(request: Request) {
 
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
   const email = typeof payload.email === "string" ? payload.email.trim() : "";
+  const website = typeof payload.website === "string" ? payload.website : "";
+
+  if (website.length > 500) {
+    return Response.json({ error: "Invalid request." }, { status: 400 });
+  }
 
   if (message.length < 10 || message.length > maxMessageLength) {
     return Response.json(
@@ -52,7 +67,7 @@ export async function POST(request: Request) {
   }
 
   const emailText = [
-    "New feedback from Can My PC Run GTA 6?",
+    "New feedback from Can My PC Run It?",
     "",
     message,
     "",
@@ -70,8 +85,9 @@ export async function POST(request: Request) {
         from,
         to: [recipient],
         reply_to: email || undefined,
-        subject: "Feedback for Can My PC Run GTA 6?",
+        subject: "Feedback for Can My PC Run It?",
         text: emailText,
+        html: `<p>New feedback from Can My PC Run It?</p><p>${escapeHtml(message).replace(/\r?\n/g, "<br>")}</p><p>${email ? `Reply to: ${escapeHtml(email)}` : "No reply email provided."}</p>`,
       }),
     });
 

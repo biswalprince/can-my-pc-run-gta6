@@ -17,9 +17,9 @@
     ]
   },
   "rows": [
-    { "gpu": "GeForce GTX 1060 6GB", "score": 1800, "resolution": "1080p", "quality": "High", "low": 30, "high": 40, "source": "techspot", "note": "Approximate read from published chart; article describes this GPU as laggy." },
+    { "gpu": "GeForce GTX 1060 6GB", "score": 1500, "resolution": "1080p", "quality": "High", "low": 30, "high": 40, "source": "techspot", "note": "Approximate read from published chart; article describes this GPU as laggy." },
     { "gpu": "GeForce GTX 1080", "score": 2400, "resolution": "1080p", "quality": "High", "low": 50, "high": 60, "source": "techspot", "note": "Approximate read from published chart; article says it struggles to exceed 60 FPS." },
-    { "gpu": "GeForce GTX 1660 Ti", "score": 2300, "resolution": "1080p", "quality": "High", "low": 50, "high": 60, "source": "techspot", "note": "Approximate read from published chart; article says it struggles to exceed 60 FPS." },
+    { "gpu": "GeForce GTX 1660 Ti", "score": 1850, "resolution": "1080p", "quality": "High", "low": 50, "high": 60, "source": "techspot", "note": "Approximate read from published chart; article says it struggles to exceed 60 FPS." },
     { "gpu": "Radeon RX 580", "score": 1300, "resolution": "1080p", "quality": "High", "low": 40, "high": 50, "source": "techspot", "note": "Approximate read from published chart; article describes it as borderline playable." },
     { "gpu": "GeForce RTX 2060", "score": 2400, "resolution": "1080p", "quality": "High", "low": 60, "high": 70, "source": "techspot", "note": "Approximate read from published chart; article recommends it for 1080p." },
     { "gpu": "GeForce RTX 2060", "score": 2400, "resolution": "1080p", "quality": "High", "low": 60, "high": 70, "source": "nvidia", "note": "NVIDIA identifies RTX 2060 as suitable for 60+ FPS at 1080p High using the built-in benchmark." },

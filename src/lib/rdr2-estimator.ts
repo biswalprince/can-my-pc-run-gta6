@@ -96,12 +96,9 @@ export function estimateRdr2(input: Rdr2Input): Rdr2Result {
       const values = rows.map((row) => (row.low + row.high) / 2).sort((a, b) => a - b);
       return values[Math.floor(values.length / 2)];
     };
-    const lower = lowerGroup[0];
-    const upper = upperGroup[0];
-    if (!lower || !upper) {
-      return { status: "unsupported", message: "Published RDR2 measurements do not bracket this GPU at the selected resolution." };
-    }
-    const ratio = (gpu.bench_score - lower.score) / (upper.score - lower.score);
+    const lowerScore = below.score;
+    const upperScore = above.score;
+    const ratio = (gpu.bench_score - lowerScore) / (upperScore - lowerScore);
     const lowerCenter = medianCenter(lowerGroup);
     const upperCenter = medianCenter(upperGroup);
     const center = lowerCenter + ratio * (upperCenter - lowerCenter);

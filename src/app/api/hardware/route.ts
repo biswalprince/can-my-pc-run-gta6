@@ -1,6 +1,7 @@
 import catalog from "@/data/hardware-catalog.json";
 import cpuRanking from "@/data/fpshq-cpu-ranking.json";
 import gpuRanking from "@/data/fpshq-gpu-ranking.json";
+import rdr2Benchmarks from "@/data/rdr2-benchmarks.json";
 
 type CatalogRecord = {
   name: string;
@@ -32,6 +33,9 @@ const rankedGpuRows = (gpuRanking as { rows: GpuRanking[] }).rows
   .filter((row) => !row.segment.toLowerCase().includes("integrated"));
 const rankedCpus = new Set(rankedCpuRows.map((row) => normalize(row.cpu)));
 const rankedGpus = new Set(rankedGpuRows.map((row) => normalize(row.gpu)));
+const rdr2BenchmarkGpus = new Set(
+  (rdr2Benchmarks as { rows: { gpu: string }[] }).rows.map((row) => normalize(row.gpu)),
+);
 
 function searchTerms(record: SearchRecord) {
   const withoutVendor = record.name.replace(
@@ -56,7 +60,15 @@ export function GET(request: Request) {
     return Response.json({ results: [] });
   }
 
-  const supportedModels = type === "cpu" ? rankedCpus : rankedGpus;
+  const gameDataAvailable = type === "cpu" ? rankedCpus : rdr2BenchmarkGpus;
+  const rankedModels = type === "cpu" ? rankedCpus : rankedGpus;
+  const availabilityLabel = type === "gpu"
+    ? (name: string) => rdr2BenchmarkGpus.has(normalize(name))
+      ? "RDR2 anchor"
+      : rankedGpus.has(normalize(name))
+        ? "GTA 6 proxy only"
+        : "No ranking score"
+    : (name: string) => rankedCpus.has(normalize(name)) ? "Ranking score" : "No ranking score";
   const catalogRecords = type === "cpu" ? hardwareCatalog.cpus : hardwareCatalog.gpus;
   const rankingRecords: SearchRecord[] = type === "cpu"
     ? rankedCpuRows.map((row) => ({ name: row.cpu, slug: row.cpu_slug }))
@@ -81,15 +93,16 @@ export function GET(request: Request) {
     .sort(
       (left, right) =>
         left.rank - right.rank ||
-        Number(supportedModels.has(normalize(right.record.name))) -
-          Number(supportedModels.has(normalize(left.record.name))) ||
+        Number(rankedModels.has(normalize(right.record.name))) -
+          Number(rankedModels.has(normalize(left.record.name))) ||
         left.record.name.localeCompare(right.record.name),
     )
     .slice(0, 10)
     .map(({ record }) => ({
       name: record.name,
       slug: record.slug,
-      projectionAvailable: supportedModels.has(normalize(record.name)),
+      projectionAvailable: gameDataAvailable.has(normalize(record.name)),
+      availabilityLabel: availabilityLabel(record.name),
     }));
 
   return Response.json(
