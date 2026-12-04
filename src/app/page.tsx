@@ -53,6 +53,8 @@ export default function Home() {
         ? "dark"
         : "light";
 
+    // This one-time client preference load runs after hydration by design.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync saved theme after mount
     setTheme(initialTheme);
     document.documentElement.dataset.theme = initialTheme;
   }, []);
