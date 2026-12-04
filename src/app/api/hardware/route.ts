@@ -56,8 +56,8 @@ export function GET(request: Request) {
   if (type !== "cpu" && type !== "gpu") {
     return Response.json({ error: "Type must be cpu or gpu." }, { status: 400 });
   }
-  if (game !== "gta6" && game !== "rdr2" && game !== "cyberpunk") {
-    return Response.json({ error: "Game must be gta6, rdr2, or cyberpunk." }, { status: 400 });
+  if (game !== "gta6" && game !== "rdr2" && game !== "cyberpunk" && game !== "gtav-legacy") {
+    return Response.json({ error: "Game must be gta6, rdr2, cyberpunk, or gtav-legacy." }, { status: 400 });
   }
 
   if (query.length < 2) {
@@ -71,7 +71,9 @@ export function GET(request: Request) {
       ? rdr2BenchmarkGpus.has(normalize(name)) ? "RDR2 benchmark anchor" : rankedGpus.has(normalize(name)) ? "GPU score only" : "No ranking score"
       : game === "cyberpunk"
         ? rankedGpus.has(normalize(name)) ? "GPU ranking score" : "No ranking score"
-        : rankedGpus.has(normalize(name)) ? "GTA 6 proxy score" : "No ranking score"
+        : game === "gtav-legacy"
+          ? rankedGpus.has(normalize(name)) ? "GTA V score transfer" : "No ranking score"
+          : rankedGpus.has(normalize(name)) ? "GTA 6 proxy score" : "No ranking score"
     : (name: string) => rankedCpus.has(normalize(name)) ? "CPU ranking score" : "No ranking score";
   const catalogRecords = type === "cpu" ? hardwareCatalog.cpus : hardwareCatalog.gpus;
   const rankingRecords: SearchRecord[] = type === "cpu"

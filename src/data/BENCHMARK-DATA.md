@@ -53,6 +53,12 @@ only three GPU products and multiple rendering modes, so they are retained as
 calibration/context evidence and do not imply broad hardware coverage in the
 calculator.
 
+## GTA V Legacy Edition projection
+
+The `/gtav-legacy` page uses Grand Theft Auto V rows in the FPSHQ median snapshot. Rows cover 1080p, 1440p, and 4K with medium, high, and ultra source presets where available. The estimator scales aggregate FPS medians and percentiles using the selected GPU ranking score; it is not an individual hardware test. The dataset does not identify GTA V Legacy Edition or the game build, so edition parity is unverified. CPU and RAM do not shift the result, and missing presets are not assigned invented multipliers.
+
+Attribution: [FPSHQ game median dataset](https://fpshq.com/en/data/game-fps-medians/), licensed under CC BY 4.0.
+
 ## Red Dead Redemption 2 anchors
 
 `rdr2-benchmarks.json` stores a small set of RDR2-specific GPU and resolution

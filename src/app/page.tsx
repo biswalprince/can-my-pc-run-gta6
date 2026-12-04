@@ -1,9 +1,9 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import Link from "next/link";
 import { HardwareAutocomplete } from "@/components/HardwareAutocomplete";
 import { FeedbackForm } from "@/components/FeedbackForm";
+import { GameSwitcher } from "@/components/GameSwitcher";
 
 type Setup = {
   gpu: string;
@@ -102,7 +102,7 @@ export default function Home() {
           <span className="brand-name">CAN MY PC RUN <b>GTA 6?</b></span>
         </a>
         <div className="topbar-actions">
-          <nav className="game-nav" aria-label="Game estimators"><Link className="is-current" href="/" aria-current="page">GTA 6</Link><Link href="/rdr2">RDR2</Link><Link href="/cyberpunk">Cyberpunk</Link></nav>
+          <GameSwitcher current="gta6" />
           <div className="topbar-status"><span className="status-dot" /> PROJECTION PREVIEW</div>
           <button
             className="theme-toggle"

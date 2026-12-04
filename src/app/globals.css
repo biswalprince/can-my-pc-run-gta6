@@ -20,9 +20,9 @@ button, input, select { font: inherit; }
 .site-shell { width: min(1360px, calc(100% - 72px)); margin: 0 auto; }
 .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .topbar-actions { display: flex; align-items: center; gap: 20px; }
-.game-nav { display: flex; align-items: center; gap: 4px; }
-.game-nav a { padding: 8px 9px; border: 1px solid transparent; color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .1em; }
-.game-nav a:hover, .game-nav a.is-current { border-color: var(--line); color: var(--ink); }
+.game-switcher { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.game-switcher select { min-height: 34px; max-width: 190px; padding: 0 28px 0 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 10px; font-weight: 700; letter-spacing: 0; cursor: pointer; }
+.game-switcher select:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .theme-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
 .theme-toggle:hover { border-color: var(--muted); }
 .theme-toggle span { color: var(--orange); font-size: 14px; line-height: 1; }
@@ -159,8 +159,8 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
   .topbar-status { font-size: 7px; letter-spacing: .08em; }
   .topbar-status .status-dot { width: 6px; height: 6px; }
   .topbar-actions { gap: 8px; }
-  .game-nav { gap: 0; }
-  .game-nav a { padding: 7px 5px; font-size: 7px; }
+  .game-switcher span { display: none; }
+  .game-switcher select { max-width: 132px; min-height: 30px; padding-left: 7px; font-size: 9px; }
   .theme-toggle { gap: 5px; min-height: 30px; padding: 0 7px; font-size: 7px; }
   .hero { padding-top: 35px; }
   .hero-lede { font-size: 13px; }
@@ -261,8 +261,6 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
 :root[data-theme="dark"] .autocomplete-option:hover,
 :root[data-theme="dark"] .autocomplete-option.is-active { background: #2a3527; }
 :root[data-theme="dark"] .autocomplete-option small { color: #a4b0a5; }
-:root[data-theme="dark"] .game-nav a:hover,
-:root[data-theme="dark"] .game-nav a.is-current { border-color: #3b4740; color: #e1e7e1; }
 :root[data-theme="dark"] .rdr2-evidence small { color: #a2ada5; }
 :root[data-theme="dark"] .rdr2-evidence > b { color: #d2dad3; }
 
@@ -298,3 +296,5 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
 }
 
 
+
+:root[data-theme="dark"] .game-switcher select { border-color: #3b4740; background: #1a211e; color: #e1e7e1; }
