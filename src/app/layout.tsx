@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Can My PC Run GTA 6? — Performance Projection",
+  title: "Can My PC Run It? — Game Performance Projections",
   description:
-    "Explore a transparent PC performance projection for GTA 6 based on comparable game benchmarks.",
+    "Explore transparent PC performance projections for GTA 6 and Red Dead Redemption 2, based on published benchmark evidence.",
 };
 
 export default function RootLayout({

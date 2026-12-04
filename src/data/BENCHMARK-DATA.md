@@ -1,7 +1,10 @@
 # Benchmark data sources
 
-The local snapshots in this folder are evidence inputs for the estimator. They
-are not GTA VI PC benchmarks and must not be presented as if they were.
+The local snapshots in this folder are evidence inputs for the estimators.
+The FPSHQ proxy snapshots are not GTA 6 PC benchmarks. RDR2 anchors are
+game-specific evidence, but some are approximate chart readings or source
+recommendations rather than raw benchmark records; keep those distinctions
+visible in the product.
 
 ## FPSHQ measured medians
 
@@ -31,6 +34,24 @@ three GPU products, so it cannot support reliable predictions for the full
 hardware catalog by itself. The sync script only includes Cyberpunk 2077 and
 Helldivers 2 because the source's OpenBenchmarker Neon Flythrough is synthetic
 and is not a game workload.
+
+## Red Dead Redemption 2 anchors
+
+`rdr2-benchmarks.json` stores a small set of RDR2-specific GPU and resolution
+anchors transcribed from TechSpot's fixed High / DirectX 12 results and
+NVIDIA's built-in benchmark recommendations. The TechSpot source uses a Core
+i9-9900K, 16 GB RAM and a fixed in-game scene; NVIDIA's data uses its built-in
+benchmark. The anchors include ranges because several source results are
+published as chart positions or threshold statements rather than a reusable
+machine-readable table. Exact anchor ranges are presented as low-confidence
+projections; untested GPUs are interpolated only between local GPU-ranking
+scores at the same resolution, and with very low confidence. Other quality
+tiers and GPUs outside those brackets are withheld.
+
+Attribution: [TechSpot RDR2 PC Graphics Benchmark](https://www.techspot.com/review/1939-red-dead-redemption-2-benchmarks/)
+and [NVIDIA RDR2 recommended GPUs](https://www.nvidia.com/en-us/geforce/news/red-dead-redemption-2-pc-nvidia-recommended-gpus/).
+Numeric results are summarized with links; no source charts or article text are
+reproduced. All rights remain with the original publishers.
 
 ## How to refresh
 

@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "name": "Red Dead Redemption 2 GPU benchmark anchors",
+    "sources": [
+      {
+        "name": "TechSpot RDR2 PC Graphics Benchmark",
+        "url": "https://www.techspot.com/review/1939-red-dead-redemption-2-benchmarks/",
+        "method": "Fixed High settings, DirectX 12, 16 GB RAM, Core i9-9900K; manual in-game Colter scene; 1080p, 1440p, 4K.",
+        "license": "All rights reserved; numeric facts transcribed with attribution. No chart images or article text reproduced."
+      },
+      {
+        "name": "NVIDIA RDR2 recommended GPUs for 60+ FPS",
+        "url": "https://www.nvidia.com/en-us/geforce/news/red-dead-redemption-2-pc-nvidia-recommended-gpus/",
+        "method": "Built-in benchmark targets; High/Medium-High settings as described in the article.",
+        "license": "All rights reserved; numeric facts transcribed with attribution."
+      }
+    ]
+  },
+  "rows": [
+    { "gpu": "GeForce GTX 1060 6GB", "score": 1500, "resolution": "1080p", "quality": "High", "low": 30, "high": 40, "source": "techspot", "note": "Approximate read from published chart; article describes this GPU as laggy." },
+    { "gpu": "GeForce GTX 1080", "score": 2400, "resolution": "1080p", "quality": "High", "low": 50, "high": 60, "source": "techspot", "note": "Approximate read from published chart; article says it struggles to exceed 60 FPS." },
+    { "gpu": "GeForce GTX 1660 Ti", "score": 1850, "resolution": "1080p", "quality": "High", "low": 50, "high": 60, "source": "techspot", "note": "Approximate read from published chart; article says it struggles to exceed 60 FPS." },
+    { "gpu": "Radeon RX 580", "score": 1300, "resolution": "1080p", "quality": "High", "low": 40, "high": 50, "source": "techspot", "note": "Approximate read from published chart; article describes it as borderline playable." },
+    { "gpu": "GeForce RTX 2060", "score": 2400, "resolution": "1080p", "quality": "High", "low": 60, "high": 70, "source": "techspot", "note": "Approximate read from published chart; article recommends it for 1080p." },
+    { "gpu": "GeForce RTX 2060", "score": 2400, "resolution": "1080p", "quality": "High", "low": 60, "high": 70, "source": "nvidia", "note": "NVIDIA identifies RTX 2060 as suitable for 60+ FPS at 1080p High using the built-in benchmark." },
+    { "gpu": "GeForce RTX 2060 Super", "score": 2600, "resolution": "1080p", "quality": "High", "low": 70, "high": 80, "source": "techspot", "note": "Approximate read from the published chart; TechSpot identifies RTX 2060 as a suitable 1080p tier." },
+    { "gpu": "GeForce RTX 2070", "score": 2700, "resolution": "1080p", "quality": "High", "low": 75, "high": 85, "source": "techspot", "note": "Approximate read from the published chart." },
+    { "gpu": "Radeon RX Vega 56", "score": 1500, "resolution": "1080p", "quality": "High", "low": 65, "high": 75, "source": "techspot", "note": "Approximate read from the published chart; TechSpot notes Vega 56 exceeds GTX 1080 in its test." },
+    { "gpu": "GeForce RTX 2080 Ti", "score": 3900, "resolution": "1080p", "quality": "High", "low": 100, "high": 115, "source": "techspot", "note": "Article reports over 100 FPS throughout its 1080p High test; bounded conservatively." },
+    { "gpu": "GeForce RTX 2060 Super", "score": 2600, "resolution": "1440p", "quality": "High", "low": 55, "high": 65, "source": "techspot", "note": "Article identifies this tier as approximately 60 FPS at 1440p." },
+    { "gpu": "GeForce RTX 2070", "score": 2700, "resolution": "1440p", "quality": "High", "low": 55, "high": 65, "source": "techspot", "note": "Article identifies this tier as approximately 60 FPS at 1440p." },
+    { "gpu": "Radeon RX Vega 64", "score": 1700, "resolution": "1440p", "quality": "High", "low": 55, "high": 65, "source": "techspot", "note": "Article identifies this GPU tier as approximately 60 FPS at 1440p." },
+    { "gpu": "GeForce RTX 2070 Super", "score": 3100, "resolution": "1440p", "quality": "High", "low": 60, "high": 70, "source": "nvidia", "note": "NVIDIA identifies RTX 2070 Super as suitable for 60+ FPS at 1440p High using the built-in benchmark." },
+    { "gpu": "GeForce RTX 2080 Ti", "score": 3900, "resolution": "1440p", "quality": "High", "low": 75, "high": 90, "source": "techspot", "note": "Approximate read from the published GPU chart." },
+    { "gpu": "GeForce RTX 2080 Ti", "score": 3900, "resolution": "4K", "quality": "High", "low": 35, "high": 45, "source": "techspot", "note": "Article reports less than 60 FPS and around 40 FPS as playable." }
+  ]
+}
