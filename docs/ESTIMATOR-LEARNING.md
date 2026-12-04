@@ -22,7 +22,11 @@ GTA 6 PC benchmark labels to train against.
 ## What the v0 estimator does
 
 The web form sends GPU, CPU, memory, resolution, and quality to
-`POST /api/estimate`. The server:
+`POST /api/estimate`. Hardware search merges the general hardware catalog with
+canonical names from the FPSHQ ranking snapshots. This makes all ranked models
+selectable (187 non-integrated GPU models and 456 CPU models in the current
+snapshot), while unranked catalog entries remain visible with a “No score yet”
+label. The estimator server:
 
 1. Requires an exact normalized GPU and CPU name in the FPSHQ rankings. An
    unknown component returns a reason and no FPS number.

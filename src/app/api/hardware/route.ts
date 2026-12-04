@@ -7,14 +7,15 @@ type CatalogRecord = {
   slug: string;
   sourceUrl: string;
 };
+type SearchRecord = Pick<CatalogRecord, "name" | "slug">;
 
 type Catalog = {
   cpus: CatalogRecord[];
   gpus: CatalogRecord[];
 };
 
-type CpuRanking = { cpu: string; segment: string };
-type GpuRanking = { gpu: string; segment: string };
+type CpuRanking = { cpu: string; cpu_slug: string; segment: string };
+type GpuRanking = { gpu: string; gpu_slug: string; segment: string };
 
 const hardwareCatalog = catalog as Catalog;
 
@@ -25,18 +26,14 @@ function normalize(value: string) {
     .replace(/[^a-z0-9]+/g, "");
 }
 
-const rankedCpus = new Set(
-  (cpuRanking as { rows: CpuRanking[] }).rows
-    .filter((row) => !row.segment.toLowerCase().includes("integrated"))
-    .map((row) => normalize(row.cpu)),
-);
-const rankedGpus = new Set(
-  (gpuRanking as { rows: GpuRanking[] }).rows
-    .filter((row) => !row.segment.toLowerCase().includes("integrated"))
-    .map((row) => normalize(row.gpu)),
-);
+const rankedCpuRows = (cpuRanking as { rows: CpuRanking[] }).rows
+  .filter((row) => !row.segment.toLowerCase().includes("integrated"));
+const rankedGpuRows = (gpuRanking as { rows: GpuRanking[] }).rows
+  .filter((row) => !row.segment.toLowerCase().includes("integrated"));
+const rankedCpus = new Set(rankedCpuRows.map((row) => normalize(row.cpu)));
+const rankedGpus = new Set(rankedGpuRows.map((row) => normalize(row.gpu)));
 
-function searchTerms(record: CatalogRecord) {
+function searchTerms(record: SearchRecord) {
   const withoutVendor = record.name.replace(
     /^(AMD|Intel|NVIDIA|ATI|Qualcomm|VIA|Apple)\s+/i,
     "",
@@ -59,7 +56,17 @@ export function GET(request: Request) {
     return Response.json({ results: [] });
   }
 
-  const records = type === "cpu" ? hardwareCatalog.cpus : hardwareCatalog.gpus;
+  const supportedModels = type === "cpu" ? rankedCpus : rankedGpus;
+  const catalogRecords = type === "cpu" ? hardwareCatalog.cpus : hardwareCatalog.gpus;
+  const rankingRecords: SearchRecord[] = type === "cpu"
+    ? rankedCpuRows.map((row) => ({ name: row.cpu, slug: row.cpu_slug }))
+    : rankedGpuRows.map((row) => ({ name: row.gpu, slug: row.gpu_slug }));
+  const uniqueRecords = new Map<string, SearchRecord>();
+  for (const record of [...rankingRecords, ...catalogRecords]) {
+    const key = normalize(record.name);
+    if (!uniqueRecords.has(key)) uniqueRecords.set(key, record);
+  }
+  const records = [...uniqueRecords.values()];
   const matches = records
     .map((record) => {
       const terms = searchTerms(record);
@@ -73,13 +80,16 @@ export function GET(request: Request) {
     .filter((entry) => entry.rank >= 0)
     .sort(
       (left, right) =>
-        left.rank - right.rank || left.record.name.localeCompare(right.record.name),
+        left.rank - right.rank ||
+        Number(supportedModels.has(normalize(right.record.name))) -
+          Number(supportedModels.has(normalize(left.record.name))) ||
+        left.record.name.localeCompare(right.record.name),
     )
     .slice(0, 10)
     .map(({ record }) => ({
       name: record.name,
       slug: record.slug,
-      projectionAvailable: (type === "cpu" ? rankedCpus : rankedGpus).has(normalize(record.name)),
+      projectionAvailable: supportedModels.has(normalize(record.name)),
     }));
 
   return Response.json(
