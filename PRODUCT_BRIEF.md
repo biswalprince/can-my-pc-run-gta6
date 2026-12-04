@@ -1,14 +1,20 @@
-# Product brief: GTA 6 PC FPS estimator
+# Product brief: PC game performance estimator
+
+## Product scope
+
+The prototype provides two separate game pages that share a PC hardware input flow: a speculative GTA 6 projection using comparable-game data and a Red Dead Redemption 2 projection using limited published RDR2 benchmarks. The evidence, assumptions, and confidence must stay separate for each game.
 
 ## Target user and problem
 
-PC gamers deciding whether their current or planned build is likely to run GTA 6 acceptably. They need a useful, understandable performance expectation despite there being no confirmed PC requirements or PC benchmark results to base it on.
+PC gamers deciding how their current or planned PC may perform in a specific game. They need an understandable FPS range, a clear account of its evidence, and an honest indication when available data cannot support a prediction.
+
+For GTA 6, no PC requirements or PC benchmark results are available to this estimator, so it uses comparable games as proxies. For RDR2, PC benchmarks exist, but the current prototype only has a small set of transcribed GPU anchors.
 
 ## First user journey
 
 1. Select or enter CPU and GPU; provide RAM and display resolution.
 2. Choose target graphics quality and optional features that materially affect performance.
-3. See a projected FPS range, the assumptions behind it, and which comparable-game data informed it.
+3. See a projected FPS range, the assumptions behind it, and the game-specific evidence that informed it.
 4. Adjust a setting or component to compare projections. The result remains clearly marked as an estimate, not a guarantee.
 
 ## Inputs
@@ -21,11 +27,15 @@ Optional where supported by the evidence: ray tracing, upscaling technology and 
 
 Show projected average FPS as a range, with a projected 1% low range only if the underlying benchmark data supports it. Include a plain-language confidence indicator, the comparable games and test conditions used, and key assumptions or missing evidence. Distinguish native rendering from upscaling/frame generation where applicable; never present generated frames as equivalent to rendered FPS.
 
-Prominently state: **GTA 6 PC requirements and PC benchmark results are not available for this estimate. This is a projection based on benchmarks from comparable games, not confirmed GTA 6 performance. Actual performance may differ substantially.**
+For GTA 6, prominently state: **GTA 6 PC requirements and PC benchmark results are not available for this estimate. This is a projection based on benchmarks from comparable games, not confirmed GTA 6 performance. Actual performance may differ substantially.**
+
+For RDR2, identify the result as an estimate based on published RDR2 tests. Include source, test method, settings, resolution, relevant test system details, and uncertainty. The current anchor set is incomplete; withhold unsupported settings and GPU tiers rather than implying coverage.
 
 ## Initial estimation approach
 
-Use measured results from selected, demanding open-world games as proxies—not as GTA 6 benchmarks. Compare configurations at matching resolution and similar quality settings; use GPU results for GPU-bound estimates and CPU scaling data for CPU-bound limits. Normalize for benchmark source, game version, settings, and test environment where possible. Produce a conservative range from relevant comparable results rather than a single precise number. Label the proxy titles, explain the mapping and uncertainty, and avoid extrapolating beyond available evidence without widening or withholding the estimate.
+**GTA 6:** Use measured results from selected, demanding open-world games as proxies—not as GTA 6 benchmarks. Compare matching resolutions and similar quality settings. Produce a conservative range, label proxy titles and uncertainty, and avoid unsupported extrapolation.
+
+**RDR2:** Use RDR2-specific test results only. Record fixed settings, resolution, GPU ranking reference, benchmark method, and source. Exact-anchor estimates should retain broad ranges where source values are chart-derived or thresholds. Interpolate only when same-resolution test anchors bracket the selected GPU score, and label that estimate as very low confidence. Withhold unsupported quality tiers and GPUs outside the evidence. Do not reuse GTA 6 proxies as RDR2 data.
 
 ## Benchmark record fields
 

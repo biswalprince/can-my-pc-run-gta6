@@ -1,7 +1,10 @@
 # Benchmark data sources
 
-The local snapshots in this folder are evidence inputs for the estimator. They
-are not GTA VI PC benchmarks and must not be presented as if they were.
+The local snapshots in this folder are evidence inputs for the estimators.
+The FPSHQ proxy snapshots are not GTA 6 PC benchmarks. RDR2 anchors are
+game-specific evidence, but some are approximate chart readings or source
+recommendations rather than raw benchmark records; keep those distinctions
+visible in the product.
 
 ## FPSHQ measured medians
 

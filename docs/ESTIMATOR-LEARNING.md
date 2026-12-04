@@ -1,8 +1,8 @@
 # Estimator and ML learning log
 
-This file records what the first estimator does and why. The current result is
-a heuristic projection, not a model trained to predict GTA 6. There are no
-GTA 6 PC benchmark labels to train against.
+This file records both game estimators and the reasoning behind their current
+limits. Neither estimator is a trained machine-learning model. GTA 6 has no PC
+benchmark labels here, and the RDR2 anchor set is small and partly approximate.
 
 ## What is known
 
@@ -18,6 +18,11 @@ GTA 6 PC benchmark labels to train against.
   Open GPU Benchmarks provides detailed runs, but the snapshot currently has
   narrow GPU coverage. Source licenses and attribution are recorded in
   `src/data/BENCHMARK-DATA.md`.
+- RDR2 has published PC GPU tests that can anchor a game-specific estimate.
+  Our current `src/data/rdr2-benchmarks.json` is a prototype transcription of
+  selected TechSpot and NVIDIA statements/chart results, not a complete raw
+  test dataset. It marks approximate chart reads and links the source for each
+  anchor. Treat those ranges as low-confidence evidence.
 
 ## What the v0 estimator does
 
@@ -74,6 +79,38 @@ and proxy setting mismatches are disclosed rather than hidden in extra
 unvalidated multipliers. This remains a starting point, not a validated
 predictor.
 
+## RDR2 estimator
+
+`src/app/rdr2/page.tsx` sends the selected hardware, memory, resolution, and
+quality to `POST /api/rdr2-estimate`. The route returns the selected result and
+the resolution/quality matrix. The RDR2 logic is separate from the GTA 6 proxy
+logic in `src/lib/rdr2-estimator.ts`.
+
+The current RDR2 estimator:
+
+1. Requires a matching non-integrated GPU ranking entry and CPU ranking entry.
+   CPU and RAM are displayed, but do not adjust the FPS center because source
+   evidence does not give paired CPU scaling data.
+2. Produces a range only for fixed High settings. It withholds Low, Medium, and
+   Ultra because the available sources do not supply consistent per-GPU
+   measurements for those settings.
+3. Uses explicit RDR2 GPU/resolution anchors from TechSpot's fixed High,
+   DirectX 12 test (Core i9-9900K, 16 GB RAM, Colter scene) and NVIDIA's built-in
+   benchmark recommendations. Some ranges are approximate chart readings or
+   broad threshold statements, and each is labeled in the evidence list.
+4. For an exact GPU/resolution anchor, shows the source range. If no exact row
+   exists, it interpolates only when two distinct local GPU-ranking scores
+   bracket the selected GPU at the same resolution. It widens the output and
+   sets confidence to very low. A GPU outside the bracket receives no number.
+5. Does not model 1% lows, API switching, upscaling, or frame generation.
+
+The GPU ranking score is only an interpolation coordinate. It is not a
+universal conversion from hardware score to RDR2 FPS, and the transcribed
+anchors are too sparse to validate a precise mapping. Expand this section when
+better source data becomes available, keeping directly measured values,
+source-reported targets, chart-derived approximations, and our own projections
+clearly distinguished.
+
 The current interval expands the lower edge to the smaller of `center × 0.55`
 and `proxy lower quartile × 0.75`; it expands the upper edge to the larger of
 `center × 1.6` and `proxy upper quartile × 1.25`. These are conservative v0
@@ -114,6 +151,11 @@ reliable optimum. Reproduce the comparison with `npm run estimator:evaluate`.
 
 - Keep measured, aggregated, modeled, and synthetic benchmark records labeled
   separately. Never treat model-generated FPS as a measured label.
+- For RDR2, preserve fixed individual graphics settings, resolution, graphics
+  API, test scene or benchmark pass, game build, GPU model, paired CPU and RAM,
+  and source-reported metric. Store chart-derived approximate ranges and
+  threshold recommendations with their evidence type; do not silently promote
+  them to exact measured rows.
 - Keep average FPS, 1% lows, native/upscaled rendering, and frame generation
   as separate targets/features. Generated frames are not rendered FPS.
 - Use the PS5, PS5 Pro, Xbox Series X, and Xbox Series S internally only if we
@@ -131,15 +173,17 @@ reliable optimum. Reproduce the comparison with `npm run estimator:evaluate`.
 
 ## Next learning steps
 
-1. Run and inspect projections for a few known GPUs/CPUs and verify that every
-   evidence link and assumption is clear.
-2. Collect wider, licensed proxy benchmark coverage and record settings
+1. Run and inspect projections for a few known GPUs/CPUs on both pages and
+   verify that each evidence link, source note, and limitation is clear.
+2. Collect wider, licensed GTA 6 proxy benchmark coverage and record settings
    consistently.
-3. Replace the hand-tuned score exponent and quality/memory adjustments with
+3. Collect a denser RDR2 dataset with comparable fixed-settings runs and test
+   whether the RDR2 interpolation is accurate enough to keep.
+4. Replace the hand-tuned GTA 6 score exponent and quality/memory adjustments with
    relationships fitted and evaluated only on comparable-game data.
-4. Keep a hardware-grouped holdout set and compare the fitted predictor against
+5. Keep a hardware-grouped holdout set and compare any fitted predictor against
    this v0 baseline.
-5. Add console-derived calibration only after documenting the source and
+6. Add console-derived calibration only after documenting the source and
    uncertainty of each internal reference.
 
 When we reach the ML phase, extend this log with each cleaning decision,

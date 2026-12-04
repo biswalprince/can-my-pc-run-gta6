@@ -1,50 +1,78 @@
-# Can My PC Run GTA 6?
+# Can My PC Run It?
 
-A fan-made prototype that projects average FPS ranges for a PC setup using benchmark summaries from comparable games. It is not affiliated with Rockstar Games.
+A fan-made PC performance estimator for **GTA 6** and **Red Dead Redemption 2**. Enter a CPU, GPU, memory amount, resolution, and graphics tier to see an FPS range when the available data supports one.
 
-> **Important:** There is no official GTA 6 PC version or PC system requirements to check against. These are speculative projections, not GTA 6 benchmarks, and they cannot tell whether the game will launch on a PC.
+These results are projections, not guarantees. The two games use different evidence and estimation methods; neither should be read as a promise about an individual PC.
 
-## What it does
+## Game estimators
 
-- Accepts a graphics card, processor, system memory, resolution, and quality tier.
-- Shows projected FPS ranges across 1080p, 1440p, and 4K at Low, Medium, High, and Ultra settings.
-- Lists the proxy settings and comparable-game benchmark summaries behind the selected estimate.
-- Shows whether the selected hardware has ranking data available.
-- Keeps PC launch compatibility marked **Unknown** until official PC requirements exist.
-- Includes a light/dark theme and a feedback form.
+### GTA 6 — comparable-game projection
 
-Every estimate has **Very low confidence**. The calculator currently uses GPU ranking scores to scale FPS summaries from Cyberpunk 2077, Kingdom Come: Deliverance II, STALKER 2: Heart of Chornobyl, and The Witcher 3: Wild Hunt. CPU and memory are included in the selected setup, but do not change the FPS center because there is not enough per-system evidence to justify those adjustments. When benchmark coverage is insufficient, the calculator withholds a range.
+The [GTA 6 estimator](https://github.com/biswalprince/can-my-pc-run-gta6) uses FPSHQ aggregate results from Cyberpunk 2077, Kingdom Come: Deliverance II, STALKER 2: Heart of Chornobyl, and The Witcher 3: Wild Hunt. It scales comparable-game FPS medians by GPU ranking scores and reports a broad range. This is a prototype heuristic with **very low confidence**; it is not trained on GTA 6 results.
 
-The GPU score scaling and range widening are prototype heuristics, not a trained machine-learning model. See [docs/ESTIMATOR-LEARNING.md](docs/ESTIMATOR-LEARNING.md) for the method, evaluation notes, and planned ML work.
+There is no GTA 6 PC performance dataset in this estimator. The GTA 6 result cannot confirm system requirements or determine whether a future PC version will launch on a particular computer. CPU and memory are recorded but do not adjust the FPS center.
+
+### Red Dead Redemption 2 — same-game benchmark projection
+
+The `/rdr2` page uses a small set of published RDR2-specific GPU anchors from [TechSpot](https://www.techspot.com/review/1939-red-dead-redemption-2-benchmarks/) and [NVIDIA](https://www.nvidia.com/en-us/geforce/news/red-dead-redemption-2-pc-nvidia-recommended-gpus/). It focuses on fixed High settings and 1080p, 1440p, and 4K. When a GPU has a matching anchor, the page shows that source range; for an unmeasured GPU, it interpolates only when RDR2 anchors bracket its FPSHQ GPU score at the selected resolution. Estimates disclose their supporting GPUs, source notes, and uncertainty. Unsupported settings or GPU tiers return no range.
+
+Some RDR2 anchor ranges are approximate readings from published charts or broad performance statements, not raw downloadable benchmark rows. CPU and memory are displayed but do not adjust FPS. This dataset is sparse and the estimates are not independently validated.
+
+## Features
+
+- Searchable CPU and GPU autocomplete, with ranking-data availability indicated in search results.
+- Resolution and graphics-quality inputs, with FPS ranges shown only where the selected estimator has evidence.
+- A resolution and settings matrix after calculation.
+- Source links, benchmark notes, assumptions, and confidence labels alongside the result.
+- Light and dark themes.
+- A feedback form. Email delivery requires the server-side Resend settings described in [`FEEDBACK-SETUP.md`](FEEDBACK-SETUP.md).
+- Benchmark and hardware data attribution in [`src/data/BENCHMARK-DATA.md`](src/data/BENCHMARK-DATA.md) and [`src/data/HARDWARE-DATA.md`](src/data/HARDWARE-DATA.md).
 
 ## Run locally
 
-Install dependencies and start the development server:
+Requirements: Node.js and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) for the GTA 6 estimator or [http://localhost:3000/rdr2](http://localhost:3000/rdr2) for RDR2.
 
-Other commands:
+## Commands
 
 ```bash
-npm run build                 # Create a production build
-npm run start                 # Run the production build
-npm run lint                  # Run ESLint
-npm run catalog:sync          # Refresh the hardware catalog
-npm run benchmarks:sync       # Refresh benchmark data snapshots
-npm run estimator:evaluate    # Compare GPU-score scaling on held-out proxy games
+npm run dev                 # Start the local development server
+npm run build               # Create a production build
+npm run start               # Run the production build
+npm run lint                # Run ESLint
+npm run catalog:sync        # Refresh the hardware catalog
+npm run benchmarks:sync     # Refresh benchmark data snapshots
+npm run estimator:evaluate  # Evaluate GTA 6 proxy scaling on held-out games
 ```
 
-The feedback form needs a Resend API key and verified sender address. See [FEEDBACK-SETUP.md](FEEDBACK-SETUP.md) and `.env.example` for setup instructions. Keep real credentials in `.env.local` or your hosting provider’s server-side environment variables; do not commit them.
+## Project map
 
-## Data and attribution
+```text
+src/app/page.tsx                  GTA 6 page
+src/app/rdr2/page.tsx              RDR2 page
+src/app/api/estimate/              GTA 6 estimator API
+src/app/api/rdr2-estimate/         RDR2 estimator API
+src/lib/estimator.ts               GTA 6 proxy estimator
+src/lib/rdr2-estimator.ts          RDR2 same-game estimator
+src/data/rdr2-benchmarks.json      RDR2 source-linked benchmark anchors
+src/data/BENCHMARK-DATA.md         Benchmark sources, methods, and attribution
+docs/ESTIMATOR-LEARNING.md         Estimator logic, evaluation, and future ML plan
+```
 
-Benchmark snapshots and their licenses are documented in [src/data/BENCHMARK-DATA.md](src/data/BENCHMARK-DATA.md). Hardware catalog attribution is documented in [src/data/HARDWARE-DATA.md](src/data/HARDWARE-DATA.md). Preserve source attribution when redistributing the data or deploying the project.
+## Data, attribution, and machine learning
 
-## Project status
+The project preserves source links and license information for its benchmark and hardware data. Read the data documentation before refreshing or redistributing snapshots. GTA 6 proxy data, RDR2 game-specific anchors, hardware ranking scores, and model-generated estimates are different data types and should remain distinct.
 
-This is an early prototype. There are no GTA 6 PC benchmark labels to train against, so the current calculator is a transparent baseline. Better projections will require consistent comparable-game benchmark data and, eventually, real GTA 6 PC results. Console hardware may be used as an internal calibration reference later; console comparison cards are not part of the interface.
+There is no trained ML model in the current estimators. The learning log explains the GTA 6 heuristic and lays out how to collect, clean, split, and evaluate data before training. Any later model should be compared against the deterministic baselines and should not claim certainty the benchmark evidence cannot support.
+
+## Status and contribution notes
+
+This is an evolving prototype. Improve coverage by adding traceable benchmark evidence with its game version, GPU, CPU, resolution, exact settings, API, test method, and source conditions. Keep estimates withheld when the evidence does not cover the selected hardware and setting. Do not add invented benchmark measurements or present GTA 6 projections as confirmed performance.
+
+The project is not affiliated with Rockstar Games. Game names and trademarks belong to their respective owners.
