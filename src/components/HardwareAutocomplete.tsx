@@ -13,6 +13,7 @@ type HardwareSuggestion = {
 type HardwareAutocompleteProps = {
   id: string;
   kind: "cpu" | "gpu";
+  game: "gta6" | "rdr2" | "cyberpunk";
   value: string;
   placeholder: string;
   onChange: (value: string) => void;
@@ -32,6 +33,7 @@ function normalize(value: string) {
 export function HardwareAutocomplete({
   id,
   kind,
+  game,
   value,
   placeholder,
   onChange,
@@ -62,7 +64,7 @@ export function HardwareAutocomplete({
     const searchQuery = query;
     const timer = window.setTimeout(() => {
       setSearchState({ query: searchQuery, loading: true, error: false, results: [] });
-      const params = new URLSearchParams({ type: kind, q: value.trim() });
+      const params = new URLSearchParams({ type: kind, game, q: value.trim() });
 
       fetch("/api/hardware?" + params.toString(), { signal: controller.signal })
         .then((response) => {
@@ -92,7 +94,7 @@ export function HardwareAutocomplete({
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [kind, open, query, value]);
+  }, [game, kind, open, query, value]);
 
   function select(option: HardwareSuggestion) {
     onChange(option.name);

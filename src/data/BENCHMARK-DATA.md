@@ -35,6 +35,24 @@ hardware catalog by itself. The sync script only includes Cyberpunk 2077 and
 Helldivers 2 because the source's OpenBenchmarker Neon Flythrough is synthetic
 and is not a game workload.
 
+## Cyberpunk 2077 aggregate estimates
+
+The Cyberpunk page uses FPSHQ's Cyberpunk 2077 rows from
+`fpshq-game-fps-medians.json`. These are game-specific aggregated benchmark
+summaries, grouped by resolution and preset, with GPU-class FPS medians and
+percentiles. The estimator scales the selected GPU ranking score against the
+aggregate GPU-score median. Its ranges are projections from aggregate data, not
+direct tests of every listed GPU or the user's exact PC. CPU and RAM are not
+used to shift the result. Quality tiers fall back to a nearby available preset
+without an invented FPS multiplier; missing resolution/preset cells remain
+unsupported.
+
+Open GPU Benchmarks provides 119 additional Cyberpunk runs in the current
+snapshot, with detailed settings and source-system metadata. Those runs cover
+only three GPU products and multiple rendering modes, so they are retained as
+calibration/context evidence and do not imply broad hardware coverage in the
+calculator.
+
 ## Red Dead Redemption 2 anchors
 
 `rdr2-benchmarks.json` stores a small set of RDR2-specific GPU and resolution

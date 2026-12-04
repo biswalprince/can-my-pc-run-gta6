@@ -102,7 +102,7 @@ export default function Home() {
           <span className="brand-name">CAN MY PC RUN <b>GTA 6?</b></span>
         </a>
         <div className="topbar-actions">
-          <nav className="game-nav" aria-label="Game estimators"><Link className="is-current" href="/" aria-current="page">GTA 6</Link><Link href="/rdr2">RDR2</Link></nav>
+          <nav className="game-nav" aria-label="Game estimators"><Link className="is-current" href="/" aria-current="page">GTA 6</Link><Link href="/rdr2">RDR2</Link><Link href="/cyberpunk">Cyberpunk</Link></nav>
           <div className="topbar-status"><span className="status-dot" /> PROJECTION PREVIEW</div>
           <button
             className="theme-toggle"
@@ -152,11 +152,11 @@ export default function Home() {
             <div className="field-grid">
               <label className="field field-wide">
                 <span>Graphics card <b>*</b></span>
-                <HardwareAutocomplete id="gpu" value={setup.gpu} kind="gpu" onChange={(value) => update("gpu", value)} placeholder="Search the GPU catalog" />
+                <HardwareAutocomplete id="gpu" value={setup.gpu} kind="gpu" game="gta6" onChange={(value) => update("gpu", value)} placeholder="Search the GPU catalog" />
               </label>
               <label className="field field-wide">
                 <span>Processor <b>*</b></span>
-                <HardwareAutocomplete id="cpu" value={setup.cpu} kind="cpu" onChange={(value) => update("cpu", value)} placeholder="Search the CPU catalog" />
+                <HardwareAutocomplete id="cpu" value={setup.cpu} kind="cpu" game="gta6" onChange={(value) => update("cpu", value)} placeholder="Search the CPU catalog" />
               </label>
               <label className="field">
                 <span>System memory <b>*</b></span>

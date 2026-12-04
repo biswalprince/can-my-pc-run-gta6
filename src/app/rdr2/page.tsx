@@ -78,7 +78,7 @@ export default function Rdr2Page() {
     <main className="site-shell">
       <header className="topbar">
         <Link className="brand" href="/" aria-label="Can My PC Run home"><span className="brand-mark" aria-hidden="true">C</span><span className="brand-name">CAN MY PC RUN <b>RDR2?</b></span></Link>
-        <div className="topbar-actions"><nav className="game-nav" aria-label="Game estimators"><Link href="/">GTA 6</Link><Link className="is-current" href="/rdr2" aria-current="page">RDR2</Link></nav><div className="topbar-status"><span className="status-dot" /> RDR2 BENCHMARK MODEL</div><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={theme === "dark"}><span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>{theme === "dark" ? "LIGHT" : "DARK"}</button></div>
+        <div className="topbar-actions"><nav className="game-nav" aria-label="Game estimators"><Link href="/">GTA 6</Link><Link className="is-current" href="/rdr2" aria-current="page">RDR2</Link><Link href="/cyberpunk">Cyberpunk</Link></nav><div className="topbar-status"><span className="status-dot" /> RDR2 BENCHMARK MODEL</div><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={theme === "dark"}><span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>{theme === "dark" ? "LIGHT" : "DARK"}</button></div>
       </header>
 
       <section className="hero" id="top">
@@ -91,8 +91,8 @@ export default function Rdr2Page() {
       <section className="workspace" id="estimator">
         <div className="form-panel"><div className="section-heading"><div><p className="eyebrow"><span>02</span> YOUR HARDWARE</p><h2>Build your setup</h2></div><span className="required-note">* REQUIRED</span></div>
           <form onSubmit={handleSubmit}><div className="field-grid">
-            <label className="field field-wide"><span>Graphics card <b>*</b></span><HardwareAutocomplete id="rdr2-gpu" value={setup.gpu} kind="gpu" onChange={(value) => update("gpu", value)} placeholder="Search the GPU catalog" /></label>
-            <label className="field field-wide"><span>Processor <b>*</b></span><HardwareAutocomplete id="rdr2-cpu" value={setup.cpu} kind="cpu" onChange={(value) => update("cpu", value)} placeholder="Search the CPU catalog" /></label>
+            <label className="field field-wide"><span>Graphics card <b>*</b></span><HardwareAutocomplete id="rdr2-gpu" value={setup.gpu} kind="gpu" game="rdr2" onChange={(value) => update("gpu", value)} placeholder="Search the GPU catalog" /></label>
+            <label className="field field-wide"><span>Processor <b>*</b></span><HardwareAutocomplete id="rdr2-cpu" value={setup.cpu} kind="cpu" game="rdr2" onChange={(value) => update("cpu", value)} placeholder="Search the CPU catalog" /></label>
             <label className="field"><span>System memory <b>*</b></span><span className="input-suffix"><input type="number" min="4" max="256" step="4" value={setup.memory} onChange={(event) => update("memory", event.target.value)} required /><i>GB</i></span></label>
             <label className="field"><span>Resolution <b>*</b></span><select value={setup.resolution} onChange={(event) => update("resolution", event.target.value)}>{resolutions.map((item) => <option key={item}>{item}</option>)}</select></label>
             <label className="field field-wide"><span>Graphics quality <b>*</b></span><select value={setup.quality} onChange={(event) => update("quality", event.target.value)}>{qualities.map((item) => <option key={item}>{item}</option>)}</select><small>Only fixed High results are currently modeled. Other settings are withheld.</small></label>
