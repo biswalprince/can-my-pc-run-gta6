@@ -30,6 +30,7 @@ Open [`/gtav-legacy`](http://localhost:3000/gtav-legacy) for the GTA V Legacy Ed
 
 - Searchable CPU and GPU autocomplete, with ranking-data availability indicated in search results.
 - A shared game switcher in the header to move between all estimators.
+- Frame-generation ceilings for compatible Cyberpunk GPUs and a clearly hypothetical GTA 6 scenario; see the benchmark notes for limitations.
 - Resolution and graphics-quality inputs, with FPS ranges shown only where the selected estimator has evidence.
 - A resolution and settings matrix after calculation.
 - Source links, benchmark notes, assumptions, and confidence labels alongside the result.

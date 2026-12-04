@@ -96,6 +96,10 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
 .compatibility-status > div { display: flex; justify-content: space-between; gap: 10px; color: #786b63; font-size: 8px; font-weight: 800; letter-spacing: .08em; }
 .compatibility-status > div b { color: #a2573c; }
 .compatibility-status p { margin: 8px 0 0; color: #695c56; font-size: 9px; line-height: 1.5; }
+.frame-generation-result { display: flex; flex-direction: column; gap: 7px; margin: 12px 0; padding: 13px; border: 1px solid #d4d9cb; background: #f7faef; }
+.frame-generation-result > span { color: #6f7b68; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.frame-generation-result strong { color: #42533c; font-size: 26px; letter-spacing: -.04em; }
+.frame-generation-result p { margin: 0; color: #6b746d; font-size: 9px; line-height: 1.5; }
 .submitted-setup { display: flex; flex-direction: column; gap: 7px; margin-top: 11px; padding: 12px; border: 1px solid #d1d8c7; background: #f8faef; }
 .submitted-setup span { color: #7c877b; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
 .submitted-setup b { color: #4c574d; font-size: 10px; line-height: 1.4; }

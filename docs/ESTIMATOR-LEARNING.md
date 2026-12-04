@@ -145,6 +145,12 @@ constants, not learned confidence intervals.
 
 `src/app/gtav-legacy/page.tsx` sends inputs to `POST /api/gtav-legacy-estimate`; `src/lib/gtav-legacy-estimator.ts` filters FPSHQ rows for Grand Theft Auto V, then transfers median and percentile summaries to the selected GPU score with the same 0.65 exponent heuristic. Available resolution/preset coverage is kept explicit, nearby presets can be used without an invented quality multiplier, and missing combinations are withheld. The page labels its source as GTA V aggregate evidence and warns that the source does not identify Legacy Edition or build, so edition parity is unknown. CPU and RAM are displayed but do not shift FPS.
 
+## Frame generation scenarios
+
+`src/lib/frame-generation.ts` offers Cyberpunk 2077's integrated frame-generation modes only for eligible GPU families: DLSS Frame Generation on RTX 40/50, DLSS Multi Frame Generation on RTX 50, FSR 3 Frame Generation on Radeon RX 5000+ or GeForce RTX 20+ (AMD's recommended NVIDIA class), and XeSS Frame Generation on Intel Arc A/B or Intel-recommended cross-vendor hardware. The local game FPS aggregates do not record frame-generation settings, so the selected option never changes the base estimate. The UI shows a separate vendor-maximum output ceiling (2× for standard FG or 6× for DLSS Multi Frame Generation), not a measured or expected per-GPU result.
+
+GTA 6 has a conditional control only. Rockstar currently lists PS5 and Xbox Series X|S, with no PC version or PC frame-generation integration published. Its displayed ceiling is hypothetical and assumes a future PC version supports the selected technology. See `src/data/BENCHMARK-DATA.md` for official source links and hardware notes.
+
 ## Why the first range is deliberately broad
 
 The target game build, graphics options, CPU behavior, and PC optimization are

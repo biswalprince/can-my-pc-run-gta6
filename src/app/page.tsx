@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { HardwareAutocomplete } from "@/components/HardwareAutocomplete";
 import { FeedbackForm } from "@/components/FeedbackForm";
 import { GameSwitcher } from "@/components/GameSwitcher";
+import { getFrameGenerationOptions } from "@/lib/frame-generation";
 
 type Setup = {
   gpu: string;
@@ -43,8 +44,11 @@ export default function Home() {
   const [projection, setProjection] = useState<EstimateResponse | null>(null);
   const [estimateError, setEstimateError] = useState("");
   const [estimating, setEstimating] = useState(false);
+  const [frameGeneration, setFrameGeneration] = useState("off");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const estimate = projection?.selected ?? null;
+  const frameGenerationOptions = getFrameGenerationOptions(setup.gpu, "gta6-conditional");
+  const selectedFrameGeneration = frameGenerationOptions.find((option) => option.id === frameGeneration);
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("theme");
@@ -69,6 +73,7 @@ export default function Home() {
 
   function update(field: keyof Setup, value: string) {
     setSetup((current) => ({ ...current, [field]: value }));
+    if (field === "gpu") setFrameGeneration("off");
     setProjection(null);
     setEstimateError("");
   }
@@ -139,7 +144,7 @@ export default function Home() {
 
       <section className="disclosure" role="note">
         <span className="disclosure-icon" aria-hidden="true">i</span>
-        <p><strong>Early projection, not a benchmark.</strong> No official PC version or requirements have been announced. This comparable-game estimate cannot determine launch compatibility.</p>
+        <p><strong>Console release only so far; no PC benchmark.</strong> Rockstar currently lists PlayStation 5 and Xbox Series X|S. This comparable-game estimate cannot determine PC launch compatibility or frame-generation support.</p>
       </section>
 
       <section className="workspace" id="estimator">
@@ -175,6 +180,14 @@ export default function Home() {
                 </select>
                 <small>Generic comparison tier until GTA 6 PC settings are confirmed.</small>
               </label>
+              <label className="field field-wide">
+                <span>Frame generation scenario</span>
+                <select value={frameGeneration} onChange={(event) => setFrameGeneration(event.target.value)}>
+                  <option value="off">Off — show base projection</option>
+                  {frameGenerationOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+                </select>
+                <small>Conditional only: Rockstar lists GTA 6 for PS5 and Xbox Series X|S; no PC build or frame-generation integration is confirmed.</small>
+              </label>
             </div>
             <button className="submit-button" type="submit" disabled={estimating}>{estimating ? "CALCULATING…" : "GENERATE FPS PROJECTIONS"} <span aria-hidden="true">↗</span></button>
           </form>
@@ -191,6 +204,11 @@ export default function Home() {
           <p className="result-copy">
             {estimate?.status === "estimated" ? estimate.summary : estimate?.status === "unsupported" ? estimate.message : estimateError || "Enter your components to see a projected range based on comparable-game benchmark summaries."}
           </p>
+          {estimate?.status === "estimated" && selectedFrameGeneration && <div className="frame-generation-result" role="note">
+            <span>CONDITIONAL FRAME-GEN CEILING</span>
+            <strong>Up to {Math.ceil(estimate.high * selectedFrameGeneration.maxMultiplier)} FPS</strong>
+            <p>Uses the base projection’s high end × {selectedFrameGeneration.maxMultiplier}. This is a theoretical output ceiling, not an expected GTA 6 result; PC support, game integration, overhead, and image quality are unknown.</p>
+          </div>}
           <div className="result-meta">
             <span>CONFIDENCE</span><b>{estimate?.status === "estimated" ? estimate.confidence.toUpperCase() : "NOT RATED"}</b>
           </div>
@@ -199,7 +217,7 @@ export default function Home() {
           </div>
           <div className="compatibility-status" role="note">
             <div><span>PC LAUNCH COMPATIBILITY</span><b>UNKNOWN</b></div>
-            <p>No official PC version or requirements to compare against yet. This FPS projection cannot tell whether the game will launch on this PC.</p>
+            <p>Rockstar currently lists PS5 and Xbox Series X|S, with no PC requirements or frame-generation support published. This projection cannot confirm PC launch compatibility.</p>
           </div>
           {estimate?.status === "estimated" && <>
             <div className="submitted-setup"><span>YOUR CONFIG</span><b>{estimate.hardware.gpu} · {estimate.hardware.cpu} · {estimate.hardware.memory} GB · {estimate.hardware.resolution} · {estimate.hardware.quality}</b></div>
