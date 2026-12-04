@@ -5,6 +5,7 @@ import Link from "next/link";
 import { HardwareAutocomplete } from "@/components/HardwareAutocomplete";
 import { FeedbackForm } from "@/components/FeedbackForm";
 import { GameSwitcher } from "@/components/GameSwitcher";
+import { getFrameGenerationOptions } from "@/lib/frame-generation";
 
 type Setup = { gpu: string; cpu: string; memory: string; resolution: string; quality: string };
 type EstimateResult = {
@@ -29,8 +30,11 @@ export default function CyberpunkPage() {
   const [projection, setProjection] = useState<EstimateResponse | null>(null);
   const [estimateError, setEstimateError] = useState("");
   const [estimating, setEstimating] = useState(false);
+  const [frameGeneration, setFrameGeneration] = useState("off");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const estimate = projection?.selected ?? null;
+  const frameGenerationOptions = getFrameGenerationOptions(setup.gpu, "cyberpunk");
+  const selectedFrameGeneration = frameGenerationOptions.find((option) => option.id === frameGeneration);
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("theme");
@@ -51,6 +55,7 @@ export default function CyberpunkPage() {
 
   function update(field: keyof Setup, value: string) {
     setSetup((current) => ({ ...current, [field]: value }));
+    if (field === "gpu") setFrameGeneration("off");
     setProjection(null);
     setEstimateError("");
   }
@@ -98,10 +103,11 @@ export default function CyberpunkPage() {
             <label className="field"><span>System memory <b>*</b></span><span className="input-suffix"><input type="number" min="4" max="256" step="4" value={setup.memory} onChange={(event) => update("memory", event.target.value)} required /><i>GB</i></span></label>
             <label className="field"><span>Resolution <b>*</b></span><select value={setup.resolution} onChange={(event) => update("resolution", event.target.value)}>{resolutions.map((item) => <option key={item}>{item}</option>)}</select></label>
             <label className="field field-wide"><span>Graphics quality <b>*</b></span><select value={setup.quality} onChange={(event) => update("quality", event.target.value)}>{qualities.map((item) => <option key={item}>{item}</option>)}</select><small>Estimate uses the nearest available FPSHQ preset without a guessed quality multiplier.</small></label>
+            <label className="field field-wide"><span>Frame generation scenario</span><select value={frameGeneration} onChange={(event) => setFrameGeneration(event.target.value)}><option value="off">Off — show base projection</option>{frameGenerationOptions.map((option) => <option value={option.id} key={option.id}>{option.label}</option>)}</select><small>Cyberpunk integrates DLSS, FSR, and XeSS frame generation. Hardware checks follow <a href="https://www.nvidia.com/en-us/geforce/technologies/dlss/" target="_blank" rel="noreferrer">NVIDIA</a>, <a href="https://www.amd.com/en/products/graphics/technologies/fidelityfx/super-resolution.html" target="_blank" rel="noreferrer">AMD</a>, and <a href="https://www.intel.com/content/www/us/en/developer/topic-technology/gamedev/xess.html" target="_blank" rel="noreferrer">Intel</a> support guidance.</small></label>
           </div><button className="submit-button" type="submit" disabled={estimating}>{estimating ? "CALCULATING…" : "GENERATE CYBERPUNK FPS PROJECTIONS"} <span aria-hidden="true">↗</span></button></form>
         </div>
 
-        <aside className="result-panel" aria-live="polite"><div className="result-topline"><span className="eyebrow">YOUR CYBERPUNK PROJECTION</span><span className="result-index">01 / 2077</span></div><div className="result-main"><span className="result-label">ESTIMATED AVERAGE FRAME RATE</span><div className="result-number">{estimate?.status === "estimated" ? <>{estimate.low}–{estimate.high} <span>FPS</span></> : <>— <span>FPS</span></>}</div><p className="result-status"><span className="status-dot" /> {estimating ? "BUILDING PROJECTION" : estimate?.status === "estimated" ? `${estimate.confidence.toUpperCase()} CONFIDENCE · PROJECTION` : estimate?.status === "unsupported" ? "NO DEFENSIBLE RANGE" : estimateError ? "ESTIMATE ERROR" : "AWAITING HARDWARE INPUT"}</p></div><div className="result-divider" /><p className="result-copy">{estimate?.status === "estimated" ? estimate.summary : estimate?.status === "unsupported" ? estimate.message : estimateError || "Enter your hardware to see whether Cyberpunk 2077 benchmark data supports a range."}</p><div className="result-meta"><span>CONFIDENCE</span><b>{estimate?.status === "estimated" ? estimate.confidence.toUpperCase() : "NOT RATED"}</b></div><div className="result-meta"><span>DATA BASIS</span><b>{estimate?.status === "estimated" ? `${estimate.evidence[0]?.machines ?? 0} GPU SUMMARIES` : "FPSHQ GAME DATA"}</b></div>
+        <aside className="result-panel" aria-live="polite"><div className="result-topline"><span className="eyebrow">YOUR CYBERPUNK PROJECTION</span><span className="result-index">01 / 2077</span></div><div className="result-main"><span className="result-label">ESTIMATED AVERAGE FRAME RATE</span><div className="result-number">{estimate?.status === "estimated" ? <>{estimate.low}–{estimate.high} <span>FPS</span></> : <>— <span>FPS</span></>}</div><p className="result-status"><span className="status-dot" /> {estimating ? "BUILDING PROJECTION" : estimate?.status === "estimated" ? `${estimate.confidence.toUpperCase()} CONFIDENCE · PROJECTION` : estimate?.status === "unsupported" ? "NO DEFENSIBLE RANGE" : estimateError ? "ESTIMATE ERROR" : "AWAITING HARDWARE INPUT"}</p></div><div className="result-divider" /><p className="result-copy">{estimate?.status === "estimated" ? estimate.summary : estimate?.status === "unsupported" ? estimate.message : estimateError || "Enter your hardware to see whether Cyberpunk 2077 benchmark data supports a range."}</p>{estimate?.status === "estimated" && selectedFrameGeneration && <div className="frame-generation-result" role="note"><span>FRAME-GEN OUTPUT CEILING</span><strong>Up to {Math.ceil(estimate.high * selectedFrameGeneration.maxMultiplier)} FPS</strong><p>Base FPSHQ projection high end × {selectedFrameGeneration.maxMultiplier}. This ceiling is a scenario, not a measured result; actual output varies with render FPS, game settings, hardware, and generated-frame overhead.</p></div>}<div className="result-meta"><span>CONFIDENCE</span><b>{estimate?.status === "estimated" ? estimate.confidence.toUpperCase() : "NOT RATED"}</b></div><div className="result-meta"><span>DATA BASIS</span><b>{estimate?.status === "estimated" ? `${estimate.evidence[0]?.machines ?? 0} GPU SUMMARIES` : "FPSHQ GAME DATA"}</b></div>
           {estimate?.status === "estimated" && <><div className="submitted-setup"><span>YOUR CONFIG</span><b>{estimate.hardware.gpu} · {estimate.hardware.cpu} · {estimate.hardware.memory} GB · {estimate.hardware.resolution} · {estimate.hardware.quality}</b></div><div className="estimate-details"><p className="proxy-tier">FPSHQ preset used: <b>{estimate.benchmarkPreset}</b> · {estimate.hardware.resolution}</p><h3>Cyberpunk 2077 benchmark evidence</h3><ul>{estimate.evidence.map((item, index) => <li key={`${item.game}-${index}`}><a href={item.url} target="_blank" rel="noreferrer">{item.game}</a><span>{item.fps} FPS source median · {item.machines} GPUs</span></li>)}</ul><h3>Assumptions</h3><ul className="assumption-list">{estimate.assumptions.map((item) => <li key={item}>{item}</li>)}</ul></div></>}
         </aside>
       </section>

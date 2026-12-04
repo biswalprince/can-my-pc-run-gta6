@@ -59,6 +59,29 @@ The `/gtav-legacy` page uses Grand Theft Auto V rows in the FPSHQ median snapsho
 
 Attribution: [FPSHQ game median dataset](https://fpshq.com/en/data/game-fps-medians/), licensed under CC BY 4.0.
 
+## Frame generation scenarios
+
+The local Open GPU Benchmarks snapshot contains no frame-generated rows; all
+included runs mark `frame_generation` as false. The Cyberpunk and GTA 6 pages
+therefore keep the base projection unchanged and show a separate conditional
+output ceiling by multiplying its high end by the vendor's documented maximum
+for standard frame generation (2×) or DLSS Multi Frame Generation (6×). This
+is a theoretical ceiling, not a per-GPU benchmark or expected FPS interval.
+For GTA 6 the scenario is hypothetical: Rockstar currently lists PlayStation 5
+and Xbox Series X|S, and no PC frame-generation integration has been announced.
+
+The Cyberpunk option appears only when the selected GPU matches documented
+hardware families: DLSS Frame Generation on GeForce RTX 40/50, DLSS Multi Frame
+Generation on RTX 50, FSR 3 Frame Generation on Radeon RX 5000+ or GeForce RTX
+20+ (AMD's recommended NVIDIA class), and XeSS Frame Generation on Intel Arc
+A/B-series or AMD/NVIDIA models in Intel's recommended hardware families. These are game-and-hardware capability
+checks; they do not establish that the local benchmark FPS aggregates used the
+same feature or settings. See the [Cyberpunk patch notes](https://www.cyberpunk.net/en/news/52120/check-out-whats-coming-to-night-city-in-the-edgerunners-2-update-for-cyberpunk-2077/),
+[NVIDIA DLSS compatibility](https://www.nvidia.com/en-us/geforce/technologies/dlss/),
+[AMD FSR GPU compatibility](https://www.amd.com/en/products/graphics/technologies/fidelityfx/super-resolution.html),
+[Intel XeSS hardware support](https://www.intel.com/content/www/us/en/developer/topic-technology/gamedev/xess.html),
+and [Rockstar's GTA VI platform listing](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions).
+
 ## Red Dead Redemption 2 anchors
 
 `rdr2-benchmarks.json` stores a small set of RDR2-specific GPU and resolution
