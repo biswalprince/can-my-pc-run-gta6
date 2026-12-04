@@ -1,8 +1,8 @@
 # Can My PC Run It?
 
-A fan-made PC performance estimator for **GTA 6**, **Red Dead Redemption 2**, and **Cyberpunk 2077**. Enter a CPU, GPU, memory amount, resolution, and graphics tier to see an FPS range when the available data supports one.
+A fan-made PC performance estimator for **GTA 6**, **Red Dead Redemption 2**, **Cyberpunk 2077**, and **GTA V Legacy Edition**. Enter a CPU, GPU, memory amount, resolution, and graphics tier to see an FPS range when the available data supports one.
 
-These results are projections, not guarantees. The two games use different evidence and estimation methods; neither should be read as a promise about an individual PC.
+These results are projections, not guarantees. Each game uses different evidence and estimation methods; none should be read as a promise about an individual PC.
 
 ## Game estimators
 
@@ -22,9 +22,14 @@ Some RDR2 anchor ranges are approximate readings from published charts or broad 
 
 Open [`/cyberpunk`](http://localhost:3000/cyberpunk) for the Cyberpunk estimator. It uses FPSHQ's Cyberpunk 2077 resolution and quality summaries and GPU ranking scores to project ranges across ranked GPU models. This is actual game-specific aggregate evidence, but each projected GPU result is still modeled rather than individually measured. CPU and memory are displayed but do not adjust FPS. The estimator shows the source median and sample count, falls back to a nearby preset without an invented multiplier, and withholds unsupported resolution/preset combinations. A separate Open GPU Benchmarks snapshot contains detailed runs but only three GPU products, so it is not enough to support broad hardware predictions.
 
+### GTA V Legacy Edition — same-game aggregate projection
+
+Open [`/gtav-legacy`](http://localhost:3000/gtav-legacy) for the GTA V Legacy Edition estimator. It uses general Grand Theft Auto V FPSHQ aggregates across resolution and nearby quality presets. FPSHQ does not identify the Legacy Edition or game build, so edition parity is unverified. The projection scales GPU-class aggregates to ranked GPU scores; CPU and RAM are displayed but do not adjust FPS.
+
 ## Features
 
 - Searchable CPU and GPU autocomplete, with ranking-data availability indicated in search results.
+- A shared game switcher in the header to move between all estimators.
 - Resolution and graphics-quality inputs, with FPS ranges shown only where the selected estimator has evidence.
 - A resolution and settings matrix after calculation.
 - Source links, benchmark notes, assumptions, and confidence labels alongside the result.
@@ -41,7 +46,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) for GTA 6, [http://localhost:3000/rdr2](http://localhost:3000/rdr2) for RDR2, or [http://localhost:3000/cyberpunk](http://localhost:3000/cyberpunk) for Cyberpunk 2077.
+Open [http://localhost:3000](http://localhost:3000) for GTA 6, [http://localhost:3000/rdr2](http://localhost:3000/rdr2) for RDR2, or [http://localhost:3000/cyberpunk](http://localhost:3000/cyberpunk) for Cyberpunk 2077, or [http://localhost:3000/gtav-legacy](http://localhost:3000/gtav-legacy) for GTA V Legacy Edition.
 
 ## Commands
 
@@ -61,6 +66,7 @@ npm run estimator:evaluate  # Evaluate GTA 6 proxy scaling on held-out games
 src/app/page.tsx                  GTA 6 page
 src/app/rdr2/page.tsx              RDR2 page
 src/app/cyberpunk/page.tsx         Cyberpunk 2077 page
+src/app/gtav-legacy/page.tsx       GTA V Legacy Edition page
 src/app/api/estimate/              GTA 6 estimator API
 src/app/api/rdr2-estimate/         RDR2 estimator API
 src/app/api/cyberpunk-estimate/    Cyberpunk 2077 estimator API
@@ -74,7 +80,7 @@ docs/ESTIMATOR-LEARNING.md         Estimator logic, evaluation, and future ML pl
 
 ## Data, attribution, and machine learning
 
-The project preserves source links and license information for its benchmark and hardware data. Read the data documentation before refreshing or redistributing snapshots. GTA 6 proxy data, RDR2 anchors, Cyberpunk 2077 aggregate evidence, hardware ranking scores, and model-generated estimates are different data types and should remain distinct.
+The project preserves source links and license information for its benchmark and hardware data. Read the data documentation before refreshing or redistributing snapshots. GTA 6 proxy data, RDR2 anchors, Cyberpunk 2077 and GTA V aggregate evidence, hardware ranking scores, and model-generated estimates are different data types and should remain distinct.
 
 There is no trained ML model in the current estimators. The learning log explains the GTA 6 heuristic and lays out how to collect, clean, split, and evaluate data before training. Any later model should be compared against the deterministic baselines and should not claim certainty the benchmark evidence cannot support.
 

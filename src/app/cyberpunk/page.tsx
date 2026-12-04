@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { HardwareAutocomplete } from "@/components/HardwareAutocomplete";
 import { FeedbackForm } from "@/components/FeedbackForm";
+import { GameSwitcher } from "@/components/GameSwitcher";
 
 type Setup = { gpu: string; cpu: string; memory: string; resolution: string; quality: string };
 type EstimateResult = {
@@ -79,7 +80,7 @@ export default function CyberpunkPage() {
     <main className="site-shell">
       <header className="topbar">
         <Link className="brand" href="/" aria-label="Can My PC Run home"><span className="brand-mark" aria-hidden="true">C</span><span className="brand-name">CAN MY PC RUN <b>CYBERPUNK 2077?</b></span></Link>
-        <div className="topbar-actions"><nav className="game-nav" aria-label="Game estimators"><Link href="/">GTA 6</Link><Link href="/rdr2">RDR2</Link><Link className="is-current" href="/cyberpunk" aria-current="page">CYBERPUNK</Link></nav><div className="topbar-status"><span className="status-dot" /> FPSHQ GAME DATA</div><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={theme === "dark"}><span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>{theme === "dark" ? "LIGHT" : "DARK"}</button></div>
+        <div className="topbar-actions"><GameSwitcher current="cyberpunk" /><div className="topbar-status"><span className="status-dot" /> FPSHQ GAME DATA</div><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={theme === "dark"}><span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>{theme === "dark" ? "LIGHT" : "DARK"}</button></div>
       </header>
 
       <section className="hero" id="top">

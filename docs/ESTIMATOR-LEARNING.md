@@ -141,6 +141,10 @@ and `proxy lower quartile × 0.75`; it expands the upper edge to the larger of
 `center × 1.6` and `proxy upper quartile × 1.25`. These are conservative v0
 constants, not learned confidence intervals.
 
+## GTA V Legacy Edition estimator
+
+`src/app/gtav-legacy/page.tsx` sends inputs to `POST /api/gtav-legacy-estimate`; `src/lib/gtav-legacy-estimator.ts` filters FPSHQ rows for Grand Theft Auto V, then transfers median and percentile summaries to the selected GPU score with the same 0.65 exponent heuristic. Available resolution/preset coverage is kept explicit, nearby presets can be used without an invented quality multiplier, and missing combinations are withheld. The page labels its source as GTA V aggregate evidence and warns that the source does not identify Legacy Edition or build, so edition parity is unknown. CPU and RAM are displayed but do not shift FPS.
+
 ## Why the first range is deliberately broad
 
 The target game build, graphics options, CPU behavior, and PC optimization are

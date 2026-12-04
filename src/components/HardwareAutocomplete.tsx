@@ -13,7 +13,7 @@ type HardwareSuggestion = {
 type HardwareAutocompleteProps = {
   id: string;
   kind: "cpu" | "gpu";
-  game: "gta6" | "rdr2" | "cyberpunk";
+  game: "gta6" | "rdr2" | "cyberpunk" | "gtav-legacy";
   value: string;
   placeholder: string;
   onChange: (value: string) => void;
