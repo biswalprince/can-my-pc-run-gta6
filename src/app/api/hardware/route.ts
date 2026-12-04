@@ -49,26 +49,30 @@ function searchTerms(record: SearchRecord) {
 export function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const type = searchParams.get("type");
+  const game = searchParams.get("game") ?? "gta6";
   const queryText = (searchParams.get("q") ?? "").trim().slice(0, 80);
   const query = normalize(queryText);
 
   if (type !== "cpu" && type !== "gpu") {
     return Response.json({ error: "Type must be cpu or gpu." }, { status: 400 });
   }
+  if (game !== "gta6" && game !== "rdr2" && game !== "cyberpunk") {
+    return Response.json({ error: "Game must be gta6, rdr2, or cyberpunk." }, { status: 400 });
+  }
 
   if (query.length < 2) {
     return Response.json({ results: [] });
   }
 
-  const gameDataAvailable = type === "cpu" ? rankedCpus : rdr2BenchmarkGpus;
+  const gameDataAvailable = type === "cpu" ? rankedCpus : rankedGpus;
   const rankedModels = type === "cpu" ? rankedCpus : rankedGpus;
   const availabilityLabel = type === "gpu"
-    ? (name: string) => rdr2BenchmarkGpus.has(normalize(name))
-      ? "RDR2 anchor"
-      : rankedGpus.has(normalize(name))
-        ? "GTA 6 proxy only"
-        : "No ranking score"
-    : (name: string) => rankedCpus.has(normalize(name)) ? "Ranking score" : "No ranking score";
+    ? (name: string) => game === "rdr2"
+      ? rdr2BenchmarkGpus.has(normalize(name)) ? "RDR2 benchmark anchor" : rankedGpus.has(normalize(name)) ? "GPU score only" : "No ranking score"
+      : game === "cyberpunk"
+        ? rankedGpus.has(normalize(name)) ? "GPU ranking score" : "No ranking score"
+        : rankedGpus.has(normalize(name)) ? "GTA 6 proxy score" : "No ranking score"
+    : (name: string) => rankedCpus.has(normalize(name)) ? "CPU ranking score" : "No ranking score";
   const catalogRecords = type === "cpu" ? hardwareCatalog.cpus : hardwareCatalog.gpus;
   const rankingRecords: SearchRecord[] = type === "cpu"
     ? rankedCpuRows.map((row) => ({ name: row.cpu, slug: row.cpu_slug }))

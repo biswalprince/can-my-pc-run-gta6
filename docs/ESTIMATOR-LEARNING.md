@@ -1,8 +1,10 @@
 # Estimator and ML learning log
 
-This file records both game estimators and the reasoning behind their current
-limits. Neither estimator is a trained machine-learning model. GTA 6 has no PC
-benchmark labels here, and the RDR2 anchor set is small and partly approximate.
+This file records all game estimators and the reasoning behind their current
+limits. None of the estimators is a trained machine-learning model. GTA 6 has
+no PC benchmark labels here, the RDR2 anchor set is small and partly
+approximate, and Cyberpunk uses aggregate same-game summaries transferred to
+selected GPU scores.
 
 ## What is known
 
@@ -23,6 +25,10 @@ benchmark labels here, and the RDR2 anchor set is small and partly approximate.
   selected TechSpot and NVIDIA statements/chart results, not a complete raw
   test dataset. It marks approximate chart reads and links the source for each
   anchor. Treat those ranges as low-confidence evidence.
+- Cyberpunk 2077 has FPSHQ same-game aggregate rows across resolutions and
+  quality presets, plus 119 detailed Open GPU Benchmarks runs covering three
+  GPU products. The broad calculator uses the FPSHQ aggregates; the detailed
+  runs are useful context but too narrow to cover the full GPU catalog.
 
 ## What the v0 estimator does
 
@@ -111,6 +117,25 @@ better source data becomes available, keeping directly measured values,
 source-reported targets, chart-derived approximations, and our own projections
 clearly distinguished.
 
+## Cyberpunk 2077 estimator
+
+`src/app/cyberpunk/page.tsx` sends the selected setup to
+`POST /api/cyberpunk-estimate`; `src/lib/cyberpunk-estimator.ts` uses the
+Cyberpunk 2077 rows from the FPSHQ game median snapshot. It selects a source
+resolution and nearest available quality preset, scales the median and
+percentiles by `(selected GPU score / source GPU-score median) ^ 0.65`, and
+returns a broad projected range. When an exact quality row is missing, the
+chosen nearby preset is disclosed and no extra quality multiplier is applied.
+Missing resolution/preset combinations are withheld.
+
+The output is game-specific aggregate evidence, but it is not a direct result
+for each selected GPU/CPU pair. CPU and RAM are shown but do not alter the FPS
+center. FPSHQ rows may combine test sources and hardware classes, while the
+local GPU score transfer is still a prototype heuristic. The detailed Open
+GPU Benchmarks snapshot retains each run's game version, settings, API,
+upscaling, CPU, and RAM; its three-product GPU coverage is too narrow for the
+catalog-wide estimator without further data.
+
 The current interval expands the lower edge to the smaller of `center × 0.55`
 and `proxy lower quartile × 0.75`; it expands the upper edge to the larger of
 `center × 1.6` and `proxy upper quartile × 1.25`. These are conservative v0
@@ -173,7 +198,7 @@ reliable optimum. Reproduce the comparison with `npm run estimator:evaluate`.
 
 ## Next learning steps
 
-1. Run and inspect projections for a few known GPUs/CPUs on both pages and
+1. Run and inspect projections for a few known GPUs/CPUs on all pages and
    verify that each evidence link, source note, and limitation is clear.
 2. Collect wider, licensed GTA 6 proxy benchmark coverage and record settings
    consistently.

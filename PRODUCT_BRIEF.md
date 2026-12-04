@@ -2,13 +2,13 @@
 
 ## Product scope
 
-The prototype provides two separate game pages that share a PC hardware input flow: a speculative GTA 6 projection using comparable-game data and a Red Dead Redemption 2 projection using limited published RDR2 benchmarks. The evidence, assumptions, and confidence must stay separate for each game.
+The prototype provides three separate game pages that share a PC hardware input flow: a speculative GTA 6 projection using comparable-game data, a Red Dead Redemption 2 projection using limited published RDR2 benchmarks, and a Cyberpunk 2077 projection using game-specific aggregate benchmarks. The evidence, assumptions, and confidence must stay separate for each game.
 
 ## Target user and problem
 
 PC gamers deciding how their current or planned PC may perform in a specific game. They need an understandable FPS range, a clear account of its evidence, and an honest indication when available data cannot support a prediction.
 
-For GTA 6, no PC requirements or PC benchmark results are available to this estimator, so it uses comparable games as proxies. For RDR2, PC benchmarks exist, but the current prototype only has a small set of transcribed GPU anchors.
+For GTA 6, no PC requirements or PC benchmark results are available to this estimator, so it uses comparable games as proxies. For RDR2, PC benchmarks exist, but the current prototype only has a small set of transcribed GPU anchors. For Cyberpunk 2077, the project has game-specific aggregate summaries across GPU groups, though not direct results for every selected model.
 
 ## First user journey
 
@@ -31,11 +31,15 @@ For GTA 6, prominently state: **GTA 6 PC requirements and PC benchmark results a
 
 For RDR2, identify the result as an estimate based on published RDR2 tests. Include source, test method, settings, resolution, relevant test system details, and uncertainty. The current anchor set is incomplete; withhold unsupported settings and GPU tiers rather than implying coverage.
 
+For Cyberpunk 2077, identify the estimate as modeled from same-game aggregate benchmark summaries, show the source preset/resolution and sample count, and explain the GPU-score transfer. Do not imply that the selected GPU/CPU combination was directly tested unless its exact run is available.
+
 ## Initial estimation approach
 
 **GTA 6:** Use measured results from selected, demanding open-world games as proxies—not as GTA 6 benchmarks. Compare matching resolutions and similar quality settings. Produce a conservative range, label proxy titles and uncertainty, and avoid unsupported extrapolation.
 
 **RDR2:** Use RDR2-specific test results only. Record fixed settings, resolution, GPU ranking reference, benchmark method, and source. Exact-anchor estimates should retain broad ranges where source values are chart-derived or thresholds. Interpolate only when same-resolution test anchors bracket the selected GPU score, and label that estimate as very low confidence. Withhold unsupported quality tiers and GPUs outside the evidence. Do not reuse GTA 6 proxies as RDR2 data.
+
+**Cyberpunk 2077:** Use same-game FPSHQ aggregate summaries by resolution and preset. Transfer the relevant median and percentile range to the selected GPU with the documented GPU-score heuristic. Show the source median, sample count, and preset mapping. Keep detailed Open GPU Benchmarks runs separate because their current GPU coverage is too narrow for catalog-wide projection. Do not infer CPU, ray-tracing, upscaling, or frame-generation effects without matched evidence.
 
 ## Benchmark record fields
 
